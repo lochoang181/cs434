@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Thanh toán - Homestay Manager</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#8b5cf6",
+                    "primary-end": "#6366f1",
+                    "on-surface": "#1e293b",
+                    "on-surface-variant": "#64748b",
+                    "outline": "#e2e8f0",
+                    "outline-variant": "#f1f5f9",
+                    "background": "#f8fafc",
+                    "surface": "#ffffff",
+                    "surface-container": "#f1f5f9",
+                    "surface-container-low": "#f8fafc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e8f0",
+                    "surface-container-highest": "#cbd5e1",
+                    "slate-border": "#e2e8f0",
+                    "blue-tint": "#f5f3ff",
+                    "blue-border": "#ddd6fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "12px",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "gap-lg": "24px",
+                    "gap-md": "16px",
+                    "gap-sm": "12px"
+            },
+            "fontFamily": {
+                    "sans": ["Inter", "sans-serif"]
+            },
+            "boxShadow": {
+                "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 10px -2px rgba(0, 0, 0, 0.03)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            transition: opacity 0.2s;
+        }
+        .btn-gradient:hover {
+            opacity: 0.9;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
+            background: #fdfdff;
+        }
+        .input-field:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+        }
+        .section-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        .navbar-brand span {
+            color: #a855f7;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .toast {
+            min-width: 260px;
+            background: white;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .toast.success { border-color: #16a34a; }
+        .toast.error { border-color: #dc2626; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar - Redesigned to match SCREEN_17 -->
+<nav class="bg-white border-b border-slate-border sticky top-0 z-50">
+<div class="flex justify-between items-center px-6 py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<a class="text-xl font-bold text-on-surface navbar-brand" href="index.html">
+                Homestay <span>Manager</span>
+</a>
+</div>
+<div class="hidden md:flex items-center gap-8 font-medium text-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="dashboard.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="rooms.html">Properties</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="my-bookings.html">Bookings</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="rating.html">Đánh giá</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors" href="login.html">Đăng nhập</a>
+<a class="px-5 py-2 btn-gradient text-white rounded-full font-bold text-sm shadow-md" href="register.html">Đăng ký</a>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-6 py-10">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left Column: Checkout Details -->
+<div class="flex-1 space-y-6">
+<div>
+<h1 class="text-3xl font-extrabold text-on-surface tracking-tight">Thanh toán &amp; Đặt phòng</h1>
+<p class="text-on-surface-variant mt-2">Vui lòng kiểm tra lại thông tin và tiến hành thanh toán an toàn.</p>
+</div>
+<!-- Customer Details -->
+<section class="section-card p-8">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-blue-tint flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h2 class="text-xl font-bold">Thông tin khách hàng</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Họ và tên</label>
+<input class="input-field" placeholder="Nguyễn Văn A" type="text" value="Nguyễn Văn A"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Số điện thoại</label>
+<input class="input-field" placeholder="090 1234 567" type="tel" value="090 1234 567"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Email</label>
+<input class="input-field" placeholder="email@example.com" type="email" value="email@example.com"/>
+</div>
+</div>
+</section>
+<!-- Payment Methods -->
+<section class="section-card p-8">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-blue-tint flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<h2 class="text-xl font-bold">Phương thức thanh toán</h2>
+</div>
+<div class="space-y-4">
+<label class="flex items-center p-5 border-2 border-primary/20 bg-blue-tint/20 rounded-xl cursor-pointer hover:bg-blue-tint transition-colors group">
+<input checked="" class="w-5 h-5 text-primary focus:ring-primary border-slate-border" name="payment" type="radio"/>
+<div class="ml-4 flex-1 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">credit_card</span>
+<span class="font-bold">Thẻ tín dụng (Visa, Mastercard)</span>
+</div>
+</label>
+<label class="flex items-center p-5 border border-slate-border rounded-xl cursor-pointer hover:bg-blue-tint/40 transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-slate-border" name="payment" type="radio"/>
+<div class="ml-4 flex-1 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">account_balance</span>
+<span class="font-medium">Chuyển khoản ngân hàng</span>
+</div>
+</label>
+<label class="flex items-center p-5 border border-slate-border rounded-xl cursor-pointer hover:bg-blue-tint/40 transition-colors group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-slate-border" name="payment" type="radio"/>
+<div class="ml-4 flex-1 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">account_balance_wallet</span>
+<span class="font-medium">Ví điện tử (Momo, ZaloPay)</span>
+</div>
+</label>
+</div>
+<!-- Card Details Form -->
+<div class="mt-8 p-6 bg-slate-50 border border-slate-border rounded-xl space-y-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Số thẻ</label>
+<div class="relative">
+<input class="input-field bg-white pr-12" placeholder="0000 0000 0000 0000" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-1">
+<div class="w-6 h-4 bg-slate-200 rounded-sm"></div>
+<div class="w-6 h-4 bg-slate-200 rounded-sm"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Ngày hết hạn</label>
+<input class="input-field bg-white" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">CVV</label>
+<input class="input-field bg-white" placeholder="123" type="password"/>
+</div>
+</div>
+</div>
+</section>
+<button id="paymentSubmitBtn" class="w-full py-5 btn-gradient text-white font-extrabold rounded-xl hover:shadow-xl transition-all text-xl shadow-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined">lock</span>
+                Xác nhận &amp; Thanh toán ngay
+            </button>
+<div id="toastContainer" class="toast-container"></div>
+</div>
+<!-- Right Column: Booking Summary -->
+<div class="w-full lg:w-[400px]">
+<div class="sticky top-28 space-y-6">
+<section class="section-card overflow-hidden">
+<div class="relative h-48">
+<img alt="Property" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChh4C_XibJTIy9h3Q61yrg9tGWBVcLOt5hq1jrMxPqevKizgMPCf66Av60EKcpJb7zxrifTDUk7OBUGsN_9op1uX9nhdmm9XoyqUqwnZZcFwc6R7Tj7HY68FqZG0c-C9tRaeTTXSeucKV3LImKnrd32fMrLPxqtvODZVXHtrhEf2jnkwhd5tL9i2wbIGudPL-WT8JREX5b0sBXN12f9FCHmpDWMZP1AZ7DyWOKGaSPCSM11FS2zP-j_GCQ1qn-ZtOWc7Iynu-4B4dN"/>
+<div class="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-bold shadow-sm">
+                            Hạng Deluxe
+                        </div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-on-surface">Căn hộ Deluxe View Biển</h3>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold">4.9</span>
+<span class="text-xs text-on-surface-variant ml-1">(128 đánh giá)</span>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 space-y-5">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] font-extrabold text-on-surface-variant uppercase tracking-widest">Nhận phòng</p>
+<p class="font-bold text-base">15 Thg 10, 2024</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-extrabold text-on-surface-variant uppercase tracking-widest">Trả phòng</p>
+<p class="font-bold text-base">18 Thg 10, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm font-semibold text-primary bg-blue-tint px-4 py-2 rounded-lg inline-flex">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>3 đêm nghỉ tại Vũng Tàu</span>
+</div>
+</div>
+</div>
+<!-- Price breakdown -->
+<div class="p-6 bg-slate-50 border-t border-slate-100 space-y-4">
+<h4 class="font-bold text-xs uppercase tracking-widest text-on-surface-variant">Chi tiết giá</h4>
+<div class="space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">2.500.000₫ x 3 đêm</span>
+<span class="font-semibold">7.500.000₫</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Phí dịch vụ (5%)</span>
+<span class="font-semibold text-emerald-600">Miễn phí</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Thuế &amp; Phí khác</span>
+<span class="font-semibold">375.000₫</span>
+</div>
+</div>
+<div class="pt-4 mt-2 border-t border-slate-200 flex justify-between items-center">
+<span class="font-bold text-lg">Tổng thanh toán</span>
+<span class="text-2xl font-black text-transparent bg-clip-text btn-gradient">7.875.000₫</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 border border-slate-100 rounded-xl bg-white text-center shadow-soft">
+<span class="material-symbols-outlined text-primary mb-1">verified_user</span>
+<p class="text-[10px] font-bold text-on-surface uppercase tracking-wider">Bảo mật SSL</p>
+</div>
+<div class="p-4 border border-slate-100 rounded-xl bg-white text-center shadow-soft">
+<span class="material-symbols-outlined text-primary mb-1">support_agent</span>
+<p class="text-[10px] font-bold text-on-surface uppercase tracking-wider">Hỗ trợ 24/7</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white border-t border-slate-border mt-20 py-16">
+<div class="max-w-container-max mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<span class="text-xl font-bold text-on-surface navbar-brand">
+                Homestay <span>Manager</span>
+</span>
+<p class="text-sm text-on-surface-variant mt-6 leading-relaxed">
+                Nền tảng quản lý vận hành Homestay hiện đại nhất Việt Nam, giúp bạn tăng trưởng doanh thu và nâng tầm trải nghiệm.
+            </p>
+</div>
+<div class="space-y-6">
+<h4 class="text-xs font-bold text-on-surface uppercase tracking-[2px]">Công ty</h4>
+<ul class="text-sm text-on-surface-variant space-y-3">
+<li><a class="hover:text-primary transition-colors" href="#">Về chúng tôi</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Tính năng</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Bảng giá</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog công nghệ</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="text-xs font-bold text-on-surface uppercase tracking-[2px]">Hỗ trợ</h4>
+<ul class="text-sm text-on-surface-variant space-y-3">
+<li><a class="hover:text-primary transition-colors" href="#">Trung tâm trợ giúp</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Điều khoản sử dụng</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Chính sách bảo mật</a></li>
+<li></li></ul></div></div></footer>
+<script>
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3200);
+    }
+
+    document.getElementById('paymentSubmitBtn').addEventListener('click', () => {
+        showToast('Thanh toán thành công', 'success');
+        setTimeout(() => {
+            window.location.href = 'rating.html';
+        }, 1400);
+    });
+</script>
+</body></html>

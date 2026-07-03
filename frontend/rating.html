@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Đánh giá &amp; Phản hồi - Homestay Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#64748b",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary": "#006242",
+                    "on-secondary-fixed": "#07006c",
+                    "error-container": "#ffdad6",
+                    "outline": "#cbd5e1",
+                    "blue-border": "#bfdbfe",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed": "#002113",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "secondary-fixed": "#e1e0ff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "background": "#f8fafc",
+                    "secondary": "#4648d4",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#eeefff",
+                    "on-surface": "#1e293b",
+                    "outline-variant": "#e2e8f0",
+                    "primary-container": "#2563eb",
+                    "success-text": "#10b981",
+                    "surface-container": "#f1f5f9",
+                    "blue-tint": "#eff6ff",
+                    "on-tertiary-container": "#bdffdb",
+                    "surface-variant": "#f1f5f9",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-dim": "#cbdbf5",
+                    "surface-tint": "#2563eb",
+                    "on-error": "#ffffff",
+                    "error": "#ef4444",
+                    "surface-container-low": "#ffffff",
+                    "warning": "#f59e0b",
+                    "surface": "#f8fafc",
+                    "slate-border": "#e2e8f0",
+                    "on-background": "#1e293b",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-container": "#6063ee",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e2e8f0",
+                    "primary": "#2563eb",
+                    "surface-container-high": "#f8fafc",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-container": "#fffbff",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "tertiary-container": "#007d55",
+                    "danger": "#ef4444"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.25rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gap-lg": "24px",
+                    "gap-xs": "8px",
+                    "container-max": "1200px",
+                    "form-max": "800px",
+                    "gap-md": "16px",
+                    "gap-sm": "12px",
+                    "gap-xl": "32px",
+                    "detail-max": "900px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "badge-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.5px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "badge-sm": ["11px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "display": ["24px", {"lineHeight": "1.2", "fontWeight": "900"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "1.2", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .brand-text-accent { color: #a855f7; }
+        .btn-gradient { 
+            background: linear-gradient(90deg, #a855f7 0%, #6366f1 100%);
+        }
+        .btn-gradient:hover {
+            opacity: 0.9;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 10px -2px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar (Matches SCREEN_17) -->
+<header class="bg-white border-b border-slate-border sticky top-0 z-50">
+<nav class="flex justify-between items-center px-6 py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<a class="font-display text-display font-black text-on-surface" href="#">Homestay <span class="brand-text-accent">Manager</span></a>
+</div>
+<div class="hidden md:flex gap-gap-xl">
+<a class="text-on-surface hover:text-primary transition-colors font-semibold" href="index.html">Dashboard</a>
+<a class="text-on-surface hover:text-primary transition-colors font-semibold" href="rooms.html">Properties</a>
+<a class="text-on-surface hover:text-primary transition-colors font-semibold" href="my-bookings.html">Bookings</a>
+<a class="text-on-surface hover:text-primary transition-colors font-semibold" href="payment.html">Thanh toán</a>
+</div>
+<div class="flex items-center gap-gap-sm">
+<a class="bg-primary text-on-primary px-6 py-2 rounded-full font-bold hover:opacity-90 transition-all text-body-sm shadow-md" href="index.html">Trang chủ</a>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChqv1PQ4gy4T-xbw_1NmOpRyXcqxGZqEdeP2-7p6WTFYSRy7v6RNFPyzs5TZA_nVbUKNz-deOJEMf7ILl6wGad0tYj1BxYhMmhATVn9gUwDvY7zM_VyQE-Jqvg4nwsuePrR0iI7XoqTeb0OS4Yka28a7iSsVjRT0qsSw5LaVPWPwJvgk-LbMm3Qm6AobL-hRN5ocXQlhyNae03IX3-7_5ARH-3P4Max3zCdufApSddw0sy2c3XbNnxZAzhrElXG0_v7VL9qIcOO3KY"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-form-max mx-auto px-6 py-gap-xl">
+<!-- Header Section -->
+<section class="text-center mb-gap-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-3">Cảm ơn bạn đã lựa chọn chúng tôi!</h1>
+<p class="text-on-surface-variant text-body-md max-w-2xl mx-auto">Sự hiện diện của bạn là niềm vinh hạnh cho Homestay Manager. Hãy chia sẻ trải nghiệm của bạn nhé!</p>
+</section>
+<!-- Booking Info Card (Matches Homepage Room Card Style) -->
+<div class="bg-white border border-slate-border rounded-xl p-6 mb-gap-lg flex flex-col md:flex-row gap-6 items-center soft-shadow">
+<div class="w-32 h-32 rounded-lg border border-slate-border overflow-hidden shrink-0 shadow-sm">
+<img alt="Property image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDirtSS-ahYLQbC6IiO-Sqo9hjXFT1MC7Dz9K11bxZE2sWU0xZAjWDpy1hGPdryVcsoGRKHwTdIcB_saglHFfQ_zSgu8cc2ogQf8TAkn98gtLYePIORiOrfEjYsYLT03RVM4bcxnKp1s7Zl7luTXVsoMprfMOVHjNBdSpeoeMyTqeTZJ4PSkv38XY1ULJQ-eHcqjxnk_KJTVa7Qnabp_ciJe6ZLHFNI5zUZngI0klR-J1iovDVAUETQx06WCidL9HNZQvHdOcOPULc"/>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h3 class="font-headline-md text-headline-md text-on-surface">Luxury Penthouse - Ocean View</h3>
+<div class="flex flex-wrap justify-center md:justify-start gap-4 mt-2 text-on-surface-variant">
+<div class="flex items-center gap-1.5 bg-surface px-3 py-1 rounded-full border border-slate-border/50">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-body-sm">15/05/2024 - 18/05/2024</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface px-3 py-1 rounded-full border border-slate-border/50">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-body-sm">Đà Nẵng, Việt Nam</span>
+</div>
+</div>
+</div>
+<div class="bg-green-50 text-green-700 px-4 py-1.5 rounded-full text-badge-sm font-bold border border-green-200">
+            Đã hoàn thành
+        </div>
+</div>
+<!-- Review Form (Matches Homepage Room Card Style) -->
+<form class="bg-white border border-slate-border rounded-xl p-8 space-y-gap-lg soft-shadow" id="reviewForm">
+<!-- Rating Selection -->
+<div class="text-center pb-4 border-b border-slate-border/50">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase tracking-widest">Đánh giá chung</label>
+<div class="flex justify-center gap-2" id="starContainer">
+<span class="material-symbols-outlined text-outline cursor-pointer text-5xl transition-all duration-200" data-value="1">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer text-5xl transition-all duration-200" data-value="2">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer text-5xl transition-all duration-200" data-value="3">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer text-5xl transition-all duration-200" data-value="4">star</span>
+<span class="material-symbols-outlined text-outline cursor-pointer text-5xl transition-all duration-200" data-value="5">star</span>
+</div>
+</div>
+<!-- Detailed Feedback -->
+<div>
+<label class="block font-headline-md text-headline-md text-on-surface mb-3" for="feedback">Nhận xét chi tiết</label>
+<textarea class="w-full p-5 rounded-xl border border-slate-border focus:border-primary/50 focus:ring-4 focus:ring-primary/5 outline-none transition-all placeholder:text-outline/70 text-body-md bg-surface/30" id="feedback" placeholder="Hãy chia sẻ về dịch vụ, tiện nghi, và cảm nhận của bạn về kỳ nghỉ này..." rows="5"></textarea>
+</div>
+<!-- Photo Upload -->
+<div>
+<label class="block font-headline-md text-headline-md text-on-surface mb-3">Hình ảnh thực tế</label>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="photoGrid">
+<button class="aspect-square rounded-xl border-2 border-dashed border-slate-border/80 flex flex-col items-center justify-center gap-2 hover:bg-primary/5 hover:border-primary/40 hover:text-primary transition-all text-on-surface-variant group" onclick="document.getElementById('fileInput').click()" type="button">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">add_a_photo</span>
+<span class="text-label-caps font-bold">Tải ảnh lên</span>
+</button>
+<input accept="image/*" class="hidden" id="fileInput" multiple="" type="file"/>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span class="italic text-sm">Tối đa 4 ảnh, định dạng JPG/PNG.</span>
+</p>
+</div>
+<!-- Submit Button (Gradient Style) -->
+<div class="pt-6">
+<button class="w-full btn-gradient text-on-primary py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-3 shadow-md" type="submit">
+<span class="material-symbols-outlined">send</span>
+                Gửi đánh giá ngay
+            </button>
+</div>
+</form>
+</main>
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-border mt-12">
+<div class="w-full py-10 px-6 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-6">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-display text-2xl font-black text-on-surface">Homestay <span class="brand-text-accent">Manager</span></span>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-1">© 2024 Homestay Manager. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-gap-xl">
+<a class="text-on-surface-variant hover:text-primary transition-all font-semibold text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-semibold text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-semibold text-body-sm" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+    const stars = document.querySelectorAll('#starContainer .material-symbols-outlined');
+    let currentRating = 0;
+
+    function highlightStars(count) {
+        stars.forEach((star, index) => {
+            if (index < count) {
+                star.classList.add('text-warning');
+                star.classList.remove('text-outline');
+                star.style.fontVariationSettings = "'FILL' 1";
+            } else {
+                star.classList.remove('text-warning');
+                star.classList.add('text-outline');
+                star.style.fontVariationSettings = "'FILL' 0";
+            }
+        });
+    }
+
+    stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+            highlightStars(parseInt(star.getAttribute('data-value')));
+        });
+
+        star.addEventListener('mouseleave', () => {
+            highlightStars(currentRating);
+        });
+
+        star.addEventListener('click', () => {
+            currentRating = parseInt(star.getAttribute('data-value'));
+            highlightStars(currentRating);
+        });
+    });
+
+    function showToast(message, type = 'success') {
+        let container = document.getElementById('toastContainer');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 12px;';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.style.cssText = 'min-width:260px; padding:16px 18px; border-radius:16px; box-shadow:0 20px 50px rgba(15,23,42,0.12); display:flex; align-items:center; gap:12px; font-weight:600; color:#0f172a;';
+        toast.style.borderLeft = type === 'success' ? '4px solid #16a34a' : '4px solid #dc2626';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3200);
+    }
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (currentRating === 0) {
+            showToast('Vui lòng chọn số sao trước khi gửi đánh giá', 'error');
+            return;
+        }
+        showToast('Đã gửi đánh giá', 'success');
+        document.getElementById('feedback').value = '';
+        currentRating = 0;
+        highlightStars(currentRating);
+    });
+</script>
+</body></html>
